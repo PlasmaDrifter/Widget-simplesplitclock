@@ -9,11 +9,17 @@ KCM.SimpleKCM {
     id: root
 
     property alias cfg_useCustomColor: useCustomColorCheckbox.checked
+    property bool cfg_useCustomColorDefault
     property alias cfg_fontColor: fontColorButton.color
+    property color cfg_fontColorDefault
     property alias cfg_fontSize: fontSizeSpinBox.value
+    property int cfg_fontSizeDefault
     property alias cfg_useCustomFont: useCustomFontCheckbox.checked
+    property bool cfg_useCustomFontDefault
     property string cfg_fontFamily
+    property string cfg_fontFamilyDefault
     property alias cfg_lineHeight: lineHeightSlider.value
+    property double cfg_lineHeightDefault
 
     Kirigami.FormLayout {
         CheckBox {
@@ -45,7 +51,8 @@ KCM.SimpleKCM {
                 if (text === "Default") {
                     return 0;
                 }
-                return parseInt(text);
+                var parsed = parseInt(text, 10);
+                return isNaN(parsed) ? value : parsed;
             }
         }
 
