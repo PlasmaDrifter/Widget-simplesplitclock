@@ -62,7 +62,7 @@ systemctl --user restart plasma-plasmashell.service
 
 ## License
 
-GPLv2 — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
 
 ## Contact
 
